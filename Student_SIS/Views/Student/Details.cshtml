@@ -1,0 +1,27 @@
+﻿@model Student_SIS.Models.Student
+
+<h2>Student Details</h2>
+
+<table class="table table-bordered">
+    <tr><th>Name</th><td>@Model.Name</td></tr>
+    <tr><th>Father</th><td>@Model.FatherName</td></tr>
+    <tr><th>Mother</th><td>@Model.MotherName</td></tr>
+    <tr><th>Phone</th><td>@Model.PhoneNumber</td></tr>
+    <tr><th>Email</th><td>@Model.Email</td></tr>
+    <tr><th>Gender</th><td>@Model.Gender</td></tr>
+    <tr><th>DOB</th><td>@Model.DateOfBirth.ToString("yyyy-MM-dd")</td></tr>
+    <tr><th>Address</th><td>@Model.Address</td></tr>
+    <tr><th>Blood Group</th><td>@Model.BloodGroup</td></tr>
+    <tr><th>Department</th><td>@Model.Department</td></tr>
+    <tr>
+        <th>Courses</th>
+        <td>@string.Join(", ", Model.StudentCourses.Select(c => c.Course?.Name))</td>
+    </tr>
+    <tr>
+        <th>Hobbies</th>
+        <td>@string.Join(", ", Model.StudentHobbies.Select(h => h.Hobby?.Name))</td>
+    </tr>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

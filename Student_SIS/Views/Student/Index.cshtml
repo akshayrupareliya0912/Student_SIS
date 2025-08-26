@@ -1,0 +1,71 @@
+﻿@model List<Student_SIS.Models.Student>
+
+@{
+    ViewData["Title"] = "Students List";
+}
+
+<h2>Students List</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Add New Student</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Father Name</th>
+            <th>Mother Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Gender</th>
+            <th>DOB</th>
+            <th>Address</th>
+            <th>Blood Group</th>
+            <th>Department</th>
+            <th>Courses</th>
+            <th>Hobbies</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var student in Model)
+            {
+                <tr>
+                    <td>@student.Name</td>
+                    <td>@student.FatherName</td>
+                    <td>@student.MotherName</td>
+                    <td>@student.PhoneNumber</td>
+                    <td>@student.Email</td>
+                    <td>@student.Gender</td>
+                    <td>@student.DateOfBirth.ToString("yyyy-MM-dd")</td>
+                    <td>@student.Address</td>
+                    <td>@student.BloodGroup</td>
+                    <td>@student.Department</td>
+                    <td>
+                        @if (student.StudentCourses != null && student.StudentCourses.Any())
+                        {
+                            @string.Join(", ", student.StudentCourses.Select(c => c.Course?.Name))
+                        }
+                    </td>
+                    <td>
+                        @if (student.StudentHobbies != null && student.StudentHobbies.Any())
+                        {
+                            @string.Join(", ", student.StudentHobbies.Select(h => h.Hobby?.Name))
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@student.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@student.Id" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="13" class="text-center">No students found.</td>
+            </tr>
+        }
+    </tbody>
+</table>
